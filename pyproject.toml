@@ -1,0 +1,26 @@
+# pyproject.toml の下書き（無料版 v1.0.0 用）
+
+# 公開前に決めること：[project] name（下記は案。Registry に登録した後、変えられない）。
+# license は MIT に決定済み（2026-12-01）。
+# PublisherId は Registry の発行者アカウントを作った後に分かる ID を入れる。
+
+[project]
+name = "UncruchTextMotion"
+version = "1.0.0"
+description = "A ComfyUI custom node that adds title text to a video, moving one character at a time."
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "Pillow",
+]
+
+[project.urls]
+Repository = "https://github.com/UncruchGraphics/UncruchTextMotion"
+Documentation = "https://github.com/UncruchGraphics/UncruchTextMotion#readme"
+"Bug Tracker" = "https://github.com/UncruchGraphics/UncruchTextMotion/issues"
+
+[tool.comfy]
+PublisherId = "<Registryの発行者ID>"
+DisplayName = "UncruchTextMotion"
+requires-comfyui = ">=0.46.0"

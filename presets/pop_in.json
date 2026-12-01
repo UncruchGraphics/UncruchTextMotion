@@ -1,0 +1,11 @@
+{
+  "preset_name": "POP-IN",
+  "easing": "easeOutBack",
+  "overshoot_s": 1.70158,
+  "direction": 1,
+  "alpha_mode": "linear",
+  "delay_frames": 6,
+  "duration_frames": 12,
+  "start_distance": 100,
+  "bounce": {"enabled_default": true, "amp_percent": 5, "duration_frames": 12, "waves": 3, "decay": 1.5}
+}

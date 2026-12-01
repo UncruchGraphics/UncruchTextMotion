@@ -1,0 +1,340 @@
+{
+  "id": "11e2c9e2-da11-4846-990e-4563386d722a",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "flags": {},
+      "id": 1,
+      "mode": 0,
+      "order": 1,
+      "inputs": [],
+      "outputs": [
+        {
+          "links": [
+            1
+          ],
+          "name": "VIDEO",
+          "type": "VIDEO"
+        }
+      ],
+      "pos": [
+        40.0,
+        200.0
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "size": [
+        320,
+        260
+      ],
+      "type": "LoadVideo",
+      "widgets_values": [
+        "example.mp4",
+        "video"
+      ]
+    },
+    {
+      "flags": {},
+      "id": 2,
+      "mode": 0,
+      "order": 2,
+      "inputs": [
+        {
+          "link": 1,
+          "name": "video",
+          "type": "VIDEO"
+        }
+      ],
+      "outputs": [
+        {
+          "links": [
+            2
+          ],
+          "name": "images",
+          "type": "IMAGE"
+        },
+        {
+          "links": [
+            4
+          ],
+          "name": "audio",
+          "type": "AUDIO"
+        },
+        {
+          "links": [
+            6
+          ],
+          "name": "fps",
+          "type": "FLOAT"
+        }
+      ],
+      "pos": [
+        420.0,
+        200.0
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "size": [
+        220,
+        120
+      ],
+      "type": "GetVideoComponents"
+    },
+    {
+      "flags": {},
+      "id": 3,
+      "inputs": [
+        {
+          "link": 2,
+          "name": "images",
+          "type": "IMAGE"
+        }
+      ],
+      "mode": 0,
+      "order": 3,
+      "outputs": [
+        {
+          "links": [
+            3
+          ],
+          "name": "合成済み",
+          "type": "IMAGE"
+        },
+        {
+          "links": null,
+          "name": "文字だけ",
+          "type": "IMAGE"
+        }
+      ],
+      "pos": [
+        700.0,
+        120.0
+      ],
+      "properties": {
+        "Node name for S&R": "TextMotionComposite"
+      },
+      "size": [
+        270,
+        560
+      ],
+      "type": "TextMotionComposite",
+      "widgets_values": [
+        "HELLO",
+        "POP-IN (from below)",
+        "Normal",
+        "Noto Sans CJK JP Regular",
+        "",
+        80,
+        "White #FFFFFF",
+        "#FFFFFF",
+        0.5,
+        0.5,
+        "center",
+        0,
+        0,
+        false,
+        "#000000",
+        60,
+        45,
+        6,
+        3,
+        0,
+        "#000000"
+      ],
+      "widgets_values_named": {
+        "align": "center",
+        "color": "#FFFFFF",
+        "font": "Noto Sans CJK JP Regular",
+        "font_path_override": "",
+        "font_size": 80,
+        "letter_spacing": 0,
+        "motion": "POP-IN（下から）",
+        "outline_color": "#000000",
+        "outline_width": 0,
+        "position_x": 0.5,
+        "position_y": 0.5,
+        "shadow": false,
+        "shadow_angle": 45,
+        "shadow_blur": 3,
+        "shadow_color": "#000000",
+        "shadow_distance": 6,
+        "shadow_opacity": 60,
+        "start_frame": 0,
+        "strength": "普通",
+        "text": "HELLO",
+        "color_preset": "白 #FFFFFF"
+      }
+    },
+    {
+      "flags": {},
+      "id": 4,
+      "inputs": [
+        {
+          "link": 3,
+          "name": "images",
+          "type": "IMAGE"
+        },
+        {
+          "link": 4,
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO"
+        },
+        {
+          "link": 6,
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          }
+        }
+      ],
+      "mode": 0,
+      "order": 4,
+      "outputs": [
+        {
+          "links": [
+            5
+          ],
+          "name": "VIDEO",
+          "type": "VIDEO"
+        }
+      ],
+      "pos": [
+        1030.0,
+        200.0
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "size": [
+        284.158203125,
+        174
+      ],
+      "type": "CreateVideo",
+      "widgets_values": [
+        30,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "bit_depth": "auto",
+        "chroma_subsampling": "auto",
+        "codec": "none",
+        "color_space": "sRGB",
+        "fps": 30
+      }
+    },
+    {
+      "flags": {},
+      "id": 5,
+      "inputs": [
+        {
+          "link": 5,
+          "name": "video",
+          "type": "VIDEO"
+        }
+      ],
+      "mode": 0,
+      "order": 5,
+      "outputs": [
+        {
+          "links": null,
+          "name": "video",
+          "type": "VIDEO"
+        }
+      ],
+      "pos": [
+        1360.0,
+        200.0
+      ],
+      "properties": {},
+      "size": [
+        308,
+        406.0000000000001
+      ],
+      "type": "SaveVideo",
+      "widgets_values": [
+        "TextMotion_comp",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto",
+        "filename_prefix": "TextMotion_comp",
+        "format": "auto",
+        "format.codec": "auto"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      2,
+      1,
+      4,
+      1,
+      "AUDIO"
+    ],
+    [
+      5,
+      4,
+      0,
+      5,
+      0,
+      "VIDEO"
+    ],
+    [
+      6,
+      2,
+      2,
+      4,
+      2,
+      "FLOAT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "offset": [
+        1003.8046525891892,
+        536.7085802099091
+      ],
+      "scale": 0.9240000000000006
+    },
+    "frontendVersion": "1.59.6"
+  },
+  "version": 0.4
+}

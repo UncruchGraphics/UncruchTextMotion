@@ -1,0 +1,858 @@
+{
+  "config": {},
+  "extra": {
+    "ds": {
+      "offset": [
+        1003.8046525891892,
+        536.7085802099091
+      ],
+      "scale": 0.9240000000000006
+    },
+    "frontendVersion": "1.59.6"
+  },
+  "groups": [],
+  "id": "b4fa593b-1b46-43cd-bb9e-0edf7d4898ff",
+  "last_link_id": 34,
+  "last_node_id": 22,
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "LATENT"
+    ],
+    [
+      20,
+      13,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      21,
+      15,
+      0,
+      9,
+      0,
+      "CLIP"
+    ],
+    [
+      22,
+      15,
+      0,
+      8,
+      0,
+      "CLIP"
+    ],
+    [
+      24,
+      17,
+      0,
+      18,
+      0,
+      "VAE"
+    ],
+    [
+      25,
+      18,
+      0,
+      1,
+      3,
+      "LATENT"
+    ],
+    [
+      26,
+      2,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      19,
+      0,
+      18,
+      1,
+      "IMAGE"
+    ],
+    [
+      28,
+      17,
+      0,
+      2,
+      1,
+      "VAE"
+    ],
+    [
+      29,
+      9,
+      0,
+      1,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      8,
+      0,
+      1,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      31,
+      14,
+      0,
+      20,
+      0,
+      "MODEL"
+    ],
+    [
+      32,
+      20,
+      0,
+      1,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "VIDEO"
+    ],
+    [
+      33,
+      2,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ],
+    [
+      34,
+      21,
+      0,
+      22,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "nodes": [
+    {
+      "flags": {},
+      "id": 1,
+      "inputs": [
+        {
+          "link": 32,
+          "name": "model",
+          "type": "MODEL"
+        },
+        {
+          "link": 29,
+          "name": "positive",
+          "type": "CONDITIONING"
+        },
+        {
+          "link": 30,
+          "name": "negative",
+          "type": "CONDITIONING"
+        },
+        {
+          "link": 25,
+          "name": "latent_image",
+          "type": "LATENT"
+        }
+      ],
+      "mode": 0,
+      "order": 8,
+      "outputs": [
+        {
+          "links": [
+            1
+          ],
+          "name": "LATENT",
+          "type": "LATENT"
+        }
+      ],
+      "pos": [
+        290.53687844794024,
+        105.83814882410428
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "size": [
+        270,
+        262
+      ],
+      "type": "KSampler",
+      "widgets_values": [
+        754942705349807,
+        "randomize",
+        20,
+        8,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "cfg": 8,
+        "control_after_generate": "randomize",
+        "denoise": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "seed": 754942705349807,
+        "steps": 20
+      }
+    },
+    {
+      "flags": {},
+      "id": 2,
+      "inputs": [
+        {
+          "link": 1,
+          "name": "samples",
+          "type": "LATENT"
+        },
+        {
+          "link": 28,
+          "name": "vae",
+          "type": "VAE"
+        }
+      ],
+      "mode": 0,
+      "order": 9,
+      "outputs": [
+        {
+          "links": [
+            26,
+            33
+          ],
+          "name": "IMAGE",
+          "type": "IMAGE"
+        }
+      ],
+      "pos": [
+        650.0328100751487,
+        70.75830175530835
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "size": [
+        140,
+        46
+      ],
+      "type": "VAEDecode"
+    },
+    {
+      "flags": {},
+      "id": 4,
+      "inputs": [
+        {
+          "link": 20,
+          "name": "images",
+          "type": "IMAGE"
+        },
+        {
+          "link": null,
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO"
+        }
+      ],
+      "mode": 0,
+      "order": 11,
+      "outputs": [
+        {
+          "links": [
+            4
+          ],
+          "name": "VIDEO",
+          "type": "VIDEO"
+        }
+      ],
+      "pos": [
+        915.0022983732202,
+        407.1969117540107
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "size": [
+        284.158203125,
+        174
+      ],
+      "type": "CreateVideo",
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "bit_depth": "auto",
+        "chroma_subsampling": "auto",
+        "codec": "none",
+        "color_space": "sRGB",
+        "fps": 24
+      }
+    },
+    {
+      "flags": {},
+      "id": 5,
+      "inputs": [
+        {
+          "link": 4,
+          "name": "video",
+          "type": "VIDEO"
+        }
+      ],
+      "mode": 0,
+      "order": 12,
+      "outputs": [
+        {
+          "links": null,
+          "name": "video",
+          "type": "VIDEO"
+        }
+      ],
+      "pos": [
+        1237.423228132973,
+        134.76198745682106
+      ],
+      "properties": {},
+      "size": [
+        308,
+        406.0000000000001
+      ],
+      "type": "SaveVideo",
+      "widgets_values": [
+        "TextMotion_comp",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto",
+        "filename_prefix": "TextMotion_comp",
+        "format": "auto",
+        "format.codec": "auto"
+      }
+    },
+    {
+      "flags": {},
+      "id": 8,
+      "inputs": [
+        {
+          "link": 22,
+          "name": "clip",
+          "type": "CLIP"
+        }
+      ],
+      "mode": 0,
+      "order": 6,
+      "outputs": [
+        {
+          "links": [
+            30
+          ],
+          "name": "CONDITIONING",
+          "type": "CONDITIONING"
+        }
+      ],
+      "pos": [
+        -227.2186479648129,
+        121.1816799901507
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "size": [
+        400,
+        200
+      ],
+      "type": "CLIPTextEncode",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "flags": {},
+      "id": 9,
+      "inputs": [
+        {
+          "link": 21,
+          "name": "clip",
+          "type": "CLIP"
+        }
+      ],
+      "mode": 0,
+      "order": 5,
+      "outputs": [
+        {
+          "links": [
+            29
+          ],
+          "name": "CONDITIONING",
+          "type": "CONDITIONING"
+        }
+      ],
+      "pos": [
+        -224.41367565510777,
+        -130.60452597946127
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "size": [
+        400,
+        200
+      ],
+      "type": "CLIPTextEncode",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "flags": {},
+      "id": 13,
+      "inputs": [
+        {
+          "link": 26,
+          "name": "images",
+          "type": "IMAGE"
+        }
+      ],
+      "mode": 0,
+      "order": 10,
+      "outputs": [
+        {
+          "links": [
+            20
+          ],
+          "name": "合成済み",
+          "type": "IMAGE"
+        },
+        {
+          "links": null,
+          "name": "文字だけ",
+          "type": "IMAGE"
+        }
+      ],
+      "pos": [
+        888.2279094996195,
+        -188.53063162773697
+      ],
+      "properties": {
+        "Node name for S&R": "TextMotionComposite"
+      },
+      "size": [
+        270,
+        560
+      ],
+      "type": "TextMotionComposite",
+      "widgets_values": [
+        "HELLO",
+        "POP-IN (from below)",
+        "Normal",
+        "Noto Sans CJK JP Regular",
+        "",
+        80,
+        "White #FFFFFF",
+        "#FFFFFF",
+        0.5,
+        0.5,
+        "center",
+        0,
+        0,
+        false,
+        "#000000",
+        60,
+        45,
+        6,
+        3,
+        0,
+        "#000000"
+      ],
+      "widgets_values_named": {
+        "align": "center",
+        "color": "#FFFFFF",
+        "font": "Noto Sans CJK JP Regular",
+        "font_path_override": "",
+        "font_size": 80,
+        "letter_spacing": 0,
+        "motion": "POP-IN（下から）",
+        "outline_color": "#000000",
+        "outline_width": 0,
+        "position_x": 0.5,
+        "position_y": 0.5,
+        "shadow": false,
+        "shadow_angle": 45,
+        "shadow_blur": 3,
+        "shadow_color": "#000000",
+        "shadow_distance": 6,
+        "shadow_opacity": 60,
+        "start_frame": 0,
+        "strength": "普通",
+        "text": "HELLO",
+        "color_preset": "白 #FFFFFF"
+      }
+    },
+    {
+      "flags": {},
+      "id": 14,
+      "inputs": [],
+      "mode": 0,
+      "order": 0,
+      "outputs": [
+        {
+          "links": [
+            31
+          ],
+          "name": "MODEL",
+          "type": "MODEL"
+        }
+      ],
+      "pos": [
+        -671.8651913541205,
+        -77.11873832692922
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "size": [
+        398.03724091797915,
+        89.35138879513755
+      ],
+      "type": "UNETLoader",
+      "widgets_values": [
+        "wan2.2_ti2v_5B_fp16.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "wan2.2_ti2v_5B_fp16.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "flags": {},
+      "id": 15,
+      "inputs": [],
+      "mode": 0,
+      "order": 1,
+      "outputs": [
+        {
+          "links": [
+            21,
+            22
+          ],
+          "name": "CLIP",
+          "type": "CLIP"
+        }
+      ],
+      "pos": [
+        -665.7387610687896,
+        61.94558578375634
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "size": [
+        392.5235287240952,
+        106
+      ],
+      "type": "CLIPLoader",
+      "widgets_values": [
+        "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "wan",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "device": "default",
+        "type": "wan"
+      }
+    },
+    {
+      "flags": {},
+      "id": 17,
+      "inputs": [],
+      "mode": 0,
+      "order": 2,
+      "outputs": [
+        {
+          "links": [
+            24,
+            28
+          ],
+          "name": "VAE",
+          "type": "VAE"
+        }
+      ],
+      "pos": [
+        -670.6397142278198,
+        218.1633551334662
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "size": [
+        404.77597986068247,
+        58
+      ],
+      "type": "VAELoader",
+      "widgets_values": [
+        "wan2.2_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "wan2.2_vae.safetensors"
+      }
+    },
+    {
+      "flags": {},
+      "id": 18,
+      "inputs": [
+        {
+          "link": 24,
+          "name": "vae",
+          "type": "VAE"
+        },
+        {
+          "link": 27,
+          "name": "start_image",
+          "shape": 7,
+          "type": "IMAGE"
+        }
+      ],
+      "mode": 0,
+      "order": 7,
+      "outputs": [
+        {
+          "links": [
+            25
+          ],
+          "name": "LATENT",
+          "type": "LATENT"
+        }
+      ],
+      "pos": [
+        -226.36425921314256,
+        385.40794836763615
+      ],
+      "properties": {
+        "Node name for S&R": "Wan22ImageToVideoLatent"
+      },
+      "size": [
+        280.7720703125,
+        150
+      ],
+      "type": "Wan22ImageToVideoLatent",
+      "widgets_values": [
+        1280,
+        704,
+        49,
+        1
+      ],
+      "widgets_values_named": {
+        "batch_size": 1,
+        "height": 704,
+        "length": 49,
+        "width": 1280
+      }
+    },
+    {
+      "flags": {},
+      "id": 19,
+      "inputs": [],
+      "mode": 0,
+      "order": 3,
+      "outputs": [
+        {
+          "links": [
+            27
+          ],
+          "name": "IMAGE",
+          "type": "IMAGE"
+        },
+        {
+          "links": null,
+          "name": "MASK",
+          "type": "MASK"
+        }
+      ],
+      "pos": [
+        -639.0265064794241,
+        412.9758542425376
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "size": [
+        344,
+        314.00000000000006
+      ],
+      "type": "LoadImage",
+      "widgets_values": [
+        "風情ある和風家屋の門と庭先.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "風情ある和風家屋の門と庭先.png",
+        "upload": "image"
+      }
+    },
+    {
+      "flags": {},
+      "id": 20,
+      "inputs": [
+        {
+          "link": 31,
+          "name": "model",
+          "type": "MODEL"
+        }
+      ],
+      "mode": 0,
+      "order": 4,
+      "outputs": [
+        {
+          "links": [
+            32
+          ],
+          "name": "MODEL",
+          "type": "MODEL"
+        }
+      ],
+      "pos": [
+        -45.15672395787708,
+        -243.13816833425497
+      ],
+      "properties": {
+        "Node name for S&R": "ModelSamplingSD3"
+      },
+      "size": [
+        270,
+        58
+      ],
+      "type": "ModelSamplingSD3",
+      "widgets_values": [
+        3
+      ],
+      "widgets_values_named": {
+        "shift": 3
+      }
+    },
+    {
+      "flags": {},
+      "id": 21,
+      "inputs": [
+        {
+          "link": 33,
+          "name": "images",
+          "type": "IMAGE"
+        },
+        {
+          "link": null,
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO"
+        }
+      ],
+      "mode": 0,
+      "order": 13,
+      "outputs": [
+        {
+          "links": [
+            34
+          ],
+          "name": "VIDEO",
+          "type": "VIDEO"
+        }
+      ],
+      "pos": [
+        915.0,
+        660.0
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "size": [
+        284.158203125,
+        174
+      ],
+      "type": "CreateVideo",
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "bit_depth": "auto",
+        "chroma_subsampling": "auto",
+        "codec": "none",
+        "color_space": "sRGB",
+        "fps": 24
+      }
+    },
+    {
+      "flags": {},
+      "id": 22,
+      "inputs": [
+        {
+          "link": 34,
+          "name": "video",
+          "type": "VIDEO"
+        }
+      ],
+      "mode": 0,
+      "order": 14,
+      "outputs": [
+        {
+          "links": null,
+          "name": "video",
+          "type": "VIDEO"
+        }
+      ],
+      "pos": [
+        1237.0,
+        600.0
+      ],
+      "properties": {},
+      "size": [
+        308,
+        406.0000000000001
+      ],
+      "type": "SaveVideo",
+      "widgets_values": [
+        "TextMotion_clean",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto",
+        "filename_prefix": "TextMotion_clean",
+        "format": "auto",
+        "format.codec": "auto"
+      }
+    }
+  ],
+  "revision": 0,
+  "version": 0.4
+}
